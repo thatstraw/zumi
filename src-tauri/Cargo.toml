@@ -1,0 +1,36 @@
+[package]
+name = "zumi"
+version = "0.1.0"
+description = "Real-time Linux network interface monitoring correlated with iPerf3 tests"
+authors = ["Zumi contributors"]
+license = "MIT"
+edition = "2021"
+rust-version = "1.80"
+
+[lib]
+name = "zumi_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["process", "io-util", "sync", "time", "macros", "rt-multi-thread"] }
+rusqlite = { version = "0.43", features = ["bundled"] }
+libc = "0.2"
+thiserror = "2"
+uuid = { version = "1", features = ["v4"] }
+log = "0.4"
+base64 = "0.22"
+
+[dev-dependencies]
+tempfile = "3"
+
+[profile.release]
+strip = true
+lto = "thin"
+codegen-units = 1

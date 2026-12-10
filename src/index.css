@@ -1,0 +1,175 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/jetbrains-mono";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Zumi design tokens.
+ * Surfaces step up in lightness: background → card → muted. Borders are low-alpha.
+ * The accent ("signal") is teal and marks only interactive and live states.
+ * Series colours are a validated categorical palette (CVD-safe in both modes)
+ * and are assigned to interfaces in a fixed order.
+ */
+:root {
+  --radius: 0.625rem;
+
+  --background: #f4f6fa;
+  --foreground: #0f172a;
+  --card: #ffffff;
+  --card-foreground: #0f172a;
+  --popover: #ffffff;
+  --popover-foreground: #0f172a;
+  --primary: #0d9488;
+  --primary-foreground: #ffffff;
+  --secondary: #eef2f7;
+  --secondary-foreground: #1e293b;
+  --muted: #eef2f7;
+  --muted-foreground: #556275;
+  --accent: #e8eef6;
+  --accent-foreground: #0f172a;
+  --destructive: #dc2626;
+  --border: #dfe5ee;
+  --input: #d5dce7;
+  --ring: #14b8a6;
+  --sidebar: #fbfcfe;
+
+  --signal: #0d9488;
+  --ok: #15803d;
+  --warn: #b45309;
+  --bad: #dc2626;
+
+  --chart-grid: rgba(100, 116, 139, 0.16);
+  --chart-axis: #64748b;
+  --chart-text: #475569;
+  --chart-tooltip-bg: rgba(255, 255, 255, 0.97);
+  --chart-tooltip-border: #dfe5ee;
+  --chart-marker: #0f172a;
+  --chart-test-band: rgba(13, 148, 136, 0.09);
+
+  --series-1: #257de0;
+  --series-2: #f47230;
+  --series-3: #00b894;
+  --series-4: #f2a600;
+  --series-5: #ee7fac;
+  --series-6: #008a17;
+  --series-7: #6a4ce2;
+  --series-8: #ec4647;
+}
+
+.dark {
+  --background: #090d16;
+  --foreground: #e6ebf3;
+  --card: #0f1522;
+  --card-foreground: #e6ebf3;
+  --popover: #121a29;
+  --popover-foreground: #e6ebf3;
+  --primary: #2dd4bf;
+  --primary-foreground: #04201c;
+  --secondary: #172033;
+  --secondary-foreground: #d7deea;
+  --muted: #151d2d;
+  --muted-foreground: #8b98ad;
+  --accent: #1a2438;
+  --accent-foreground: #e6ebf3;
+  --destructive: #ef4444;
+  --border: rgba(71, 85, 110, 0.42);
+  --input: rgba(71, 85, 110, 0.55);
+  --ring: #2dd4bf;
+  --sidebar: #0b101b;
+
+  --signal: #2dd4bf;
+  --ok: #34d399;
+  --warn: #fbbf24;
+  --bad: #f87171;
+
+  --chart-grid: rgba(100, 116, 139, 0.14);
+  --chart-axis: #4b5870;
+  --chart-text: #9aa8bd;
+  --chart-tooltip-bg: rgba(16, 22, 35, 0.97);
+  --chart-tooltip-border: rgba(71, 85, 110, 0.6);
+  --chart-marker: #e6ebf3;
+  --chart-test-band: rgba(45, 212, 191, 0.075);
+
+  --series-1: #338ced;
+  --series-2: #e76624;
+  --series-3: #00a888;
+  --series-4: #d28e05;
+  --series-5: #e24d8b;
+  --series-6: #0aac23;
+  --series-7: #9887ef;
+  --series-8: #eb6263;
+}
+
+@theme inline {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-signal: var(--signal);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-bad: var(--bad);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "cv11", "ss01";
+    overflow: hidden;
+  }
+  .num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: color-mix(in srgb, var(--muted-foreground) 25%, transparent);
+    border-radius: 8px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+}
+
+@keyframes zumi-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+.live-dot {
+  animation: zumi-pulse 1.6s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .live-dot { animation: none; }
+}

@@ -1,0 +1,2922 @@
+{
+  "formatVersion": 1,
+  "appVersion": "0.1.0",
+  "id": "80e42742-bfed-4c81-8884-310bc0330d40",
+  "label": "Loopback \u00b7 TCP upload \u00b7 4 streams",
+  "notes": "Example session recorded by the Zumi end-to-end test: iperf3 client and server on the same host, traffic visible on lo. bond0 members are selected too and stay idle.",
+  "hostname": "zumi-lab",
+  "kernel": "7.2.15-300.fc45.x86_64",
+  "startedAt": 1796315143796.7874,
+  "endedAt": 1796315157820.0935,
+  "intervalMs": 1000,
+  "interfaces": [
+    "enp2s0",
+    "enp4s0f4u1",
+    "lo",
+    "bond0"
+  ],
+  "interfaceMeta": [
+    {
+      "name": "bond0",
+      "ifindex": 17,
+      "oper_state": "up",
+      "carrier": true,
+      "kind": "bond",
+      "is_physical": false,
+      "mac": "02:00:5e:00:00:01",
+      "ipv4": [
+        "192.0.2.10/24"
+      ],
+      "ipv6": [
+        "fe80::e5ea/64"
+      ],
+      "speed_mbps": 2000,
+      "duplex": "full",
+      "mtu": 1500,
+      "driver": null,
+      "master": null,
+      "is_bond_member": false,
+      "bond_members": [
+        "enp2s0",
+        "enp4s0f4u1"
+      ],
+      "bridge_ports": []
+    },
+    {
+      "name": "enp2s0",
+      "ifindex": 2,
+      "oper_state": "up",
+      "carrier": true,
+      "kind": "ethernet",
+      "is_physical": true,
+      "mac": "02:00:5e:00:00:01",
+      "ipv4": [],
+      "ipv6": [],
+      "speed_mbps": 1000,
+      "duplex": "full",
+      "mtu": 1500,
+      "driver": "r8169",
+      "master": "bond0",
+      "is_bond_member": true,
+      "bond_members": [],
+      "bridge_ports": []
+    },
+    {
+      "name": "enp4s0f4u1",
+      "ifindex": 20,
+      "oper_state": "up",
+      "carrier": true,
+      "kind": "ethernet",
+      "is_physical": true,
+      "mac": "02:00:5e:00:00:01",
+      "ipv4": [],
+      "ipv6": [],
+      "speed_mbps": 1000,
+      "duplex": "full",
+      "mtu": 1500,
+      "driver": "ax_usb_nic",
+      "master": "bond0",
+      "is_bond_member": true,
+      "bond_members": [],
+      "bridge_ports": []
+    },
+    {
+      "name": "lo",
+      "ifindex": 1,
+      "oper_state": "unknown",
+      "carrier": true,
+      "kind": "loopback",
+      "is_physical": false,
+      "mac": "00:00:00:00:00:00",
+      "ipv4": [
+        "127.0.0.1/8"
+      ],
+      "ipv6": [
+        "::1/128"
+      ],
+      "speed_mbps": null,
+      "duplex": null,
+      "mtu": 65536,
+      "driver": null,
+      "master": null,
+      "is_bond_member": false,
+      "bond_members": [],
+      "bridge_ports": []
+    }
+  ],
+  "bonds": [
+    {
+      "name": "bond0",
+      "driver_version": "v7.2.15-300.fc45.x86_64",
+      "mode": "IEEE 802.3ad Dynamic link aggregation",
+      "xmit_hash_policy": "layer2 (0)",
+      "mii_status": "up",
+      "mii_polling_ms": 100,
+      "up_delay_ms": 0,
+      "down_delay_ms": 0,
+      "currently_active_slave": null,
+      "lacp_active": "on",
+      "lacp_rate": "fast",
+      "min_links": "0",
+      "ad_select": "stable",
+      "active_aggregator_id": "1",
+      "active_aggregator": [
+        {
+          "key": "Number of ports",
+          "value": "2"
+        }
+      ],
+      "lacp_info": [],
+      "general": [
+        {
+          "key": "Peer Notification Delay (ms)",
+          "value": "0"
+        }
+      ],
+      "members": [
+        {
+          "name": "enp2s0",
+          "mii_status": "up",
+          "speed": "1000 Mbps",
+          "duplex": "full",
+          "link_failure_count": 0,
+          "permanent_hw_addr": "02:00:5e:00:00:01",
+          "aggregator_id": "1",
+          "actor_churn_state": "none",
+          "partner_churn_state": "none",
+          "state": null,
+          "details": [
+            {
+              "key": "Slave queue ID",
+              "value": "0"
+            },
+            {
+              "key": "Actor Churned Count",
+              "value": "0"
+            },
+            {
+              "key": "Partner Churned Count",
+              "value": "0"
+            }
+          ]
+        },
+        {
+          "name": "enp4s0f4u1",
+          "mii_status": "up",
+          "speed": "1000 Mbps",
+          "duplex": "full",
+          "link_failure_count": 0,
+          "permanent_hw_addr": "02:00:5e:00:00:02",
+          "aggregator_id": "1",
+          "actor_churn_state": "none",
+          "partner_churn_state": "none",
+          "state": null,
+          "details": [
+            {
+              "key": "Slave queue ID",
+              "value": "0"
+            },
+            {
+              "key": "Actor Churned Count",
+              "value": "0"
+            },
+            {
+              "key": "Partner Churned Count",
+              "value": "0"
+            }
+          ]
+        }
+      ],
+      "limited_detail": true,
+      "source": "/proc/net/bonding/bond0"
+    }
+  ],
+  "samples": [
+    {
+      "t": 1796315144776.346,
+      "elapsedS": 1.0001517580000001,
+      "seq": 1,
+      "ifaces": [
+        {
+          "name": "enp2s0",
+          "present": true,
+          "operState": "up",
+          "speedMbps": 1000,
+          "rxBps": 3551.4610373758896,
+          "txBps": 3119.526586884227,
+          "rxPps": 4.99924132513498,
+          "txPps": 4.99924132513498,
+          "rxUtil": 0.00035514610373758897,
+          "txUtil": 0.0003119526586884227,
+          "rxErrors": 0,
+          "txErrors": 0,
+          "rxDropped": 0,
+          "txDropped": 0,
+          "counters": {
+            "rx_bytes": 625619625,
+            "rx_packets": 998780,
+            "rx_errors": 0,
+            "rx_dropped": 0,
+            "tx_bytes": 260726891,
+            "tx_packets": 331003,
+            "tx_errors": 0,
+            "tx_dropped": 8
+          },
+          "reset": false
+        },
+        {
+          "name": "enp4s0f4u1",
+          "present": true,
+          "operState": "up",
+          "speedMbps": 1000,
+          "rxBps": 2495.621269507382,
+          "txBps": 0.0,
+          "rxPps": 2.999544795080988,
+          "txPps": 0.0,
+          "rxUtil": 0.00024956212695073816,
+          "txUtil": 0.0,
+          "rxErrors": 0,
+          "txErrors": 0,
+          "rxDropped": 0,
+          "txDropped": 0,
+          "counters": {
+            "rx_bytes": 18927021,
+            "rx_packets": 14462,
+            "rx_errors": 0,
+            "rx_dropped": 0,
+            "tx_bytes": 1048,
+            "tx_packets": 9,
+            "tx_errors": 0,
+            "tx_dropped": 2
+          },
+          "reset": false
+        },
+        {
+          "name": "lo",
+          "present": true,
+          "operState": "unknown",
+          "speedMbps": null,
+          "rxBps": 49243050165.19302,
+          "txBps": 49243050165.19302,
+          "rxPps": 213985.52598454762,
+          "txPps": 213985.52598454762,
+          "rxUtil": null,
+          "txUtil": null,
+          "rxErrors": 0,
+          "txErrors": 0,
+          "rxDropped": 0,
+          "txDropped": 0,
+          "counters": {
+            "rx_bytes": 69442700806,
+            "rx_packets": 2560522,
+            "rx_errors": 0,
+            "rx_dropped": 0,
+            "tx_bytes": 69442700806,
+            "tx_packets": 2560522,
+            "tx_errors": 0,
+            "tx_dropped": 0
+          },
+          "reset": false
+        },
+        {
+          "name": "bond0",
+          "present": true,
+          "operState": "up",
+          "speedMbps": 2000,
+          "rxBps": 6047.0823068832715,
+          "txBps": 3119.526586884227,
+          "rxPps": 7.998786120215968,
+          "txPps": 4.99924132513498,
+          "rxUtil": 0.0003023541153441636,
+          "txUtil": 0.00015597632934421135,
+          "rxErrors": 0,
+          "txErrors": 0,
+          "rxDropped": 0,
+          "txDropped": 0,
+          "counters": {
+            "rx_bytes": 815874897,
+            "rx_packets": 703705,
+            "rx_errors": 0,
+            "rx_dropped": 0,
+            "tx_bytes": 206814868,
+            "tx_packets": 320692,
+            "tx_errors": 0,
+            "tx_dropped": 61
+          },
+          "reset": false
+        }
+      ]
+    },
+    {
+      "t": 1796315145776.3098,
+      "elapsedS": 0.9999637509999999,
+      "seq": 2,
+      "ifaces": [
+        {
+          "name": "enp2s0",
+          "present": true,
+          "operState": "up",
+          "speedMbps": 1000,
+          "rxBps": 2304.0835207235427,
+          "txBps": 2896.1049809094534,
+          "rxPps": 3.0001087509421134,
+          "txPps": 5.000181251570188,
+          "rxUtil": 0.00023040835207235427,
+          "txUtil": 0.0002896104980909453,
+          "rxErrors": 0,
+          "txErrors": 0,
+          "rxDropped": 0,
+          "txDropped": 0,
+          "counters": {
+            "rx_bytes": 625619913,
+            "rx_packets": 998783,
+            "rx_errors": 0,
+            "rx_dropped": 0,
+            "tx_bytes": 260727253,
+            "tx_packets": 331008,
+            "tx_errors": 0,
+            "tx_dropped": 8
+          },
+          "reset": false
+        },
+        {
+          "name": "enp4s0f4u1",
+          "present": true,
+          "operState": "up",
+          "speedMbps": 1000,
+          "rxBps": 3248.1177410199944,
+          "txBps": 0.0,
+          "rxPps": 4.000145001256151,
+          "txPps": 0.0,
+          "rxUtil": 0.00032481177410199945,
+          "txUtil": 0.0,
+          "rxErrors": 0,
+          "txErrors": 0,
+          "rxDropped": 0,
+          "txDropped": 0,
+          "counters": {
+            "rx_bytes": 18927427,
+            "rx_packets": 14466,
+            "rx_errors": 0,
+            "rx_dropped": 0,
+            "tx_bytes": 1048,
+            "tx_packets": 9,
+            "tx_errors": 0,
+            "tx_dropped": 2
+          },
+          "reset": false
+        },
+        {
+          "name": "lo",
+          "present": true,
+          "operState": "unknown",
+          "speedMbps": null,
+          "rxBps": 57449336697.005936,
+          "txBps": 57449336697.005936,
+          "rxPps": 258142.3574023135,
+          "txPps": 258142.3574023135,
+          "rxUtil": null,
+          "txUtil": null,
+          "rxErrors": 0,
+          "txErrors": 0,
+          "rxDropped": 0,
+          "txDropped": 0,
+          "counters": {
+            "rx_bytes": 76623607583,
+            "rx_packets": 2818655,
+            "rx_errors": 0,
+            "rx_dropped": 0,
+            "tx_bytes": 76623607583,
+            "tx_packets": 2818655,
+            "tx_errors": 0,
+            "tx_dropped": 0
+          },
+          "reset": false
+        },
+        {
+          "name": "bond0",
+          "present": true,
+          "operState": "up",
+          "speedMbps": 2000,
+          "rxBps": 5552.2012617435375,
+          "txBps": 2896.1049809094534,
+          "rxPps": 7.000253752198264,
+          "txPps": 5.000181251570188,
+          "rxUtil": 0.0002776100630871769,
+          "txUtil": 0.00014480524904547266,
+          "rxErrors": 0,
+          "txErrors": 0,
+          "rxDropped": 0,
+          "txDropped": 0,
+          "counters": {
+            "rx_bytes": 815875591,
+            "rx_packets": 703712,
+            "rx_errors": 0,
+            "rx_dropped": 0,
+            "tx_bytes": 206815230,
+            "tx_packets": 320697,
+            "tx_errors": 0,
+            "tx_dropped": 61
+          },
+          "reset": false
+        }
+      ]
+    },
+    {
+      "t": 1796315146776.3005,
+      "elapsedS": 0.9999907619999999,
+      "seq": 3,
+      "ifaces": [
+        {
+          "name": "enp2s0",
+          "present": true,
+          "operState": "up",
+          "speedMbps": 1000,
+          "rxBps": 2304.0212845486267,
+          "txBps": 2368.021875786089,
+          "rxPps": 3.0000277142560243,
+          "txPps": 4.000036952341366,
+          "rxUtil": 0.00023040212845486265,
+          "txUtil": 0.00023680218757860888,
+          "rxErrors": 0,
+          "txErrors": 0,
+          "rxDropped": 0,
+          "txDropped": 0,
+          "counters": {
+            "rx_bytes": 625620201,
+            "rx_packets": 998786,
+            "rx_errors": 0,
+            "rx_dropped": 0,
+            "tx_bytes": 260727549,
+            "tx_packets": 331012,
+            "tx_errors": 0,
+            "tx_dropped": 8
+          },
+          "reset": false
+        },
+        {
+          "name": "enp4s0f4u1",
+          "present": true,
+          "operState": "up",
+          "speedMbps": 1000,
+          "rxBps": 2496.0230582610125,
+          "txBps": 0.0,
+          "rxPps": 3.0000277142560243,
+          "txPps": 0.0,
+          "rxUtil": 0.00024960230582610123,
+          "txUtil": 0.0,
+          "rxErrors": 0,
+          "txErrors": 0,
+          "rxDropped": 0,
+          "txDropped": 0,
+          "counters": {
+            "rx_bytes": 18927739,
+            "rx_packets": 14469,
+            "rx_errors": 0,
+            "rx_dropped": 0,
+            "tx_bytes": 1048,
+            "tx_packets": 9,
+            "tx_errors": 0,
+            "tx_dropped": 2
+          },
+          "reset": false
+        },
+        {
+          "name": "lo",
+          "present": true,
+          "operState": "unknown",
+          "speedMbps": null,
+          "rxBps": 82019536888.48178,
+          "txBps": 82019536888.48178,
+          "rxPps": 367167.39189236634,
+          "txPps": 367167.39189236634,
+          "rxUtil": null,
+          "txUtil": null,
+          "rxErrors": 0,
+          "txErrors": 0,
+          "rxDropped": 0,
+          "txDropped": 0,
+          "counters": {
+            "rx_bytes": 86875954982,
+            "rx_packets": 3185819,
+            "rx_errors": 0,
+            "rx_dropped": 0,
+            "tx_bytes": 86875954982,
+            "tx_packets": 3185819,
+            "tx_errors": 0,
+            "tx_dropped": 0
+          },
+          "reset": false
+        },
+        {
+          "name": "bond0",
+          "present": true,
+          "operState": "up",
+          "speedMbps": 2000,
+          "rxBps": 4800.04434280964,
+          "txBps": 2368.021875786089,
+          "rxPps": 6.000055428512049,
+          "txPps": 4.000036952341366,
+          "rxUtil": 0.00024000221714048198,
+          "txUtil": 0.00011840109378930444,
+          "rxErrors": 0,
+          "txErrors": 0,
+          "rxDropped": 0,
+          "txDropped": 0,
+          "counters": {
+            "rx_bytes": 815876191,
+            "rx_packets": 703718,
+            "rx_errors": 0,
+            "rx_dropped": 0,
+            "tx_bytes": 206815526,
+            "tx_packets": 320701,
+            "tx_errors": 0,
+            "tx_dropped": 61
+          },
+          "reset": false
+        }
+      ]
+    },
+    {
+      "t": 1796315147776.3018,
+      "elapsedS": 1.0000013019999998,
+      "seq": 4,
+      "ifaces": [
+        {
+          "name": "enp2s0",
+          "present": true,
+          "operState": "up",
+          "speedMbps": 1000,
+          "rxBps": 2831.9963127408014,
+          "txBps": 3679.995208646239,
+          "rxPps": 3.9999947920067815,
+          "txPps": 5.9999921880101725,
+          "rxUtil": 0.00028319963127408014,
+          "txUtil": 0.0003679995208646239,
+          "rxErrors": 0,
+          "txErrors": 0,
+          "rxDropped": 0,
+          "txDropped": 0,
+          "counters": {
+            "rx_bytes": 625620555,
+            "rx_packets": 998790,
+            "rx_errors": 0,
+            "rx_dropped": 0,
+            "tx_bytes": 260728009,
+            "tx_packets": 331018,
+            "tx_errors": 0,
+            "tx_dropped": 8
+          },
+          "reset": false
+        },
+        {
+          "name": "enp4s0f4u1",
+          "present": true,
+          "operState": "up",
+          "speedMbps": 1000,
+          "rxBps": 3775.9950836544017,
+          "txBps": 0.0,
+          "rxPps": 4.999993490008477,
+          "txPps": 0.0,
+          "rxUtil": 0.00037759950836544013,
+          "txUtil": 0.0,
+          "rxErrors": 0,
+          "txErrors": 0,
+          "rxDropped": 0,
+          "txDropped": 0,
+          "counters": {
+            "rx_bytes": 18928211,
+            "rx_packets": 14474,
+            "rx_errors": 0,
+            "rx_dropped": 0,
+            "tx_bytes": 1048,
+            "tx_packets": 9,
+            "tx_errors": 0,
+            "tx_dropped": 2
+          },
+          "reset": false
+        },
+        {
+          "name": "lo",
+          "present": true,
+          "operState": "unknown",
+          "speedMbps": null,
+          "rxBps": 87625346255.7992,
+          "txBps": 87625346255.7992,
+          "rxPps": 394812.48595414334,
+          "txPps": 394812.48595414334,
+          "rxUtil": null,
+          "txUtil": null,
+          "rxErrors": 0,
+          "txErrors": 0,
+          "rxDropped": 0,
+          "txDropped": 0,
+          "counters": {
+            "rx_bytes": 97829137525,
+            "rx_packets": 3580632,
+            "rx_errors": 0,
+            "rx_dropped": 0,
+            "tx_bytes": 97829137525,
+            "tx_packets": 3580632,
+            "tx_errors": 0,
+            "tx_dropped": 0
+          },
+          "reset": false
+        },
+        {
+          "name": "bond0",
+          "present": true,
+          "operState": "up",
+          "speedMbps": 2000,
+          "rxBps": 6607.991396395203,
+          "txBps": 3679.995208646239,
+          "rxPps": 8.99998828201526,
+          "txPps": 5.9999921880101725,
+          "rxUtil": 0.00033039956981976016,
+          "txUtil": 0.00018399976043231194,
+          "rxErrors": 0,
+          "txErrors": 0,
+          "rxDropped": 0,
+          "txDropped": 0,
+          "counters": {
+            "rx_bytes": 815877017,
+            "rx_packets": 703727,
+            "rx_errors": 0,
+            "rx_dropped": 0,
+            "tx_bytes": 206815986,
+            "tx_packets": 320707,
+            "tx_errors": 0,
+            "tx_dropped": 61
+          },
+          "reset": false
+        }
+      ]
+    },
+    {
+      "t": 1796315148776.3015,
+      "elapsedS": 0.9999995579999998,
+      "seq": 5,
+      "ifaces": [
+        {
+          "name": "enp2s0",
+          "present": true,
+          "operState": "up",
+          "speedMbps": 1000,
+          "rxBps": 2304.0010183684503,
+          "txBps": 2368.001046656463,
+          "rxPps": 3.0000013260005867,
+          "txPps": 4.000001768000782,
+          "rxUtil": 0.00023040010183684504,
+          "txUtil": 0.0002368001046656463,
+          "rxErrors": 0,
+          "txErrors": 0,
+          "rxDropped": 0,
+          "txDropped": 0,
+          "counters": {
+            "rx_bytes": 625620843,
+            "rx_packets": 998793,
+            "rx_errors": 0,
+            "rx_dropped": 0,
+            "tx_bytes": 260728305,
+            "tx_packets": 331022,
+            "tx_errors": 0,
+            "tx_dropped": 8
+          },
+          "reset": false
+        },
+        {
+          "name": "enp4s0f4u1",
+          "present": true,
+          "operState": "up",
+          "speedMbps": 1000,
+          "rxBps": 1744.000770848341,
+          "txBps": 0.0,
+          "rxPps": 2.000000884000391,
+          "txPps": 0.0,
+          "rxUtil": 0.0001744000770848341,
+          "txUtil": 0.0,
+          "rxErrors": 0,
+          "txErrors": 0,
+          "rxDropped": 0,
+          "txDropped": 0,
+          "counters": {
+            "rx_bytes": 18928429,
+            "rx_packets": 14476,
+            "rx_errors": 0,
+            "rx_dropped": 0,
+            "tx_bytes": 1048,
+            "tx_packets": 9,
+            "tx_errors": 0,
+            "tx_dropped": 2
+          },
+          "reset": false
+        },
+        {
+          "name": "lo",
+          "present": true,
+          "operState": "unknown",
+          "speedMbps": null,
+          "rxBps": 86729226854.31828,
+          "txBps": 86729226854.31828,
+          "rxPps": 387931.17146557785,
+          "txPps": 387931.17146557785,
+          "rxUtil": null,
+          "txUtil": null,
+          "rxErrors": 0,
+          "txErrors": 0,
+          "rxDropped": 0,
+          "txDropped": 0,
+          "counters": {
+            "rx_bytes": 108670286090,
+            "rx_packets": 3968563,
+            "rx_errors": 0,
+            "rx_dropped": 0,
+            "tx_bytes": 108670286090,
+            "tx_packets": 3968563,
+            "tx_errors": 0,
+            "tx_dropped": 0
+          },
+          "reset": false
+        },
+        {
+          "name": "bond0",
+          "present": true,
+          "operState": "up",
+          "speedMbps": 2000,
+          "rxBps": 4048.0017892167916,
+          "txBps": 2368.001046656463,
+          "rxPps": 5.000002210000978,
+          "txPps": 4.000001768000782,
+          "rxUtil": 0.0002024000894608396,
+          "txUtil": 0.00011840005233282315,
+          "rxErrors": 0,
+          "txErrors": 0,
+          "rxDropped": 0,
+          "txDropped": 0,
+          "counters": {
+            "rx_bytes": 815877523,
+            "rx_packets": 703732,
+            "rx_errors": 0,
+            "rx_dropped": 0,
+            "tx_bytes": 206816282,
+            "tx_packets": 320711,
+            "tx_errors": 0,
+            "tx_dropped": 61
+          },
+          "reset": false
+        }
+      ]
+    },
+    {
+      "t": 1796315149776.2957,
+      "elapsedS": 0.999994279,
+      "seq": 6,
+      "ifaces": [
+        {
+          "name": "enp2s0",
+          "present": true,
+          "operState": "up",
+          "speedMbps": 1000,
+          "rxBps": 2304.01318125941,
+          "txBps": 68984.39465972185,
+          "rxPps": 3.0000171630981898,
+          "txPps": 12.000068652392759,
+          "rxUtil": 0.000230401318125941,
+          "txUtil": 0.006898439465972185,
+          "rxErrors": 0,
+          "txErrors": 0,
+          "rxDropped": 0,
+          "txDropped": 0,
+          "counters": {
+            "rx_bytes": 625621131,
+            "rx_packets": 998796,
+            "rx_errors": 0,
+            "rx_dropped": 0,
+            "tx_bytes": 260736928,
+            "tx_packets": 331034,
+            "tx_errors": 0,
+            "tx_dropped": 8
+          },
+          "reset": false
+        },
+        {
+          "name": "enp4s0f4u1",
+          "present": true,
+          "operState": "up",
+          "speedMbps": 1000,
+          "rxBps": 16520.0945114607,
+          "txBps": 0.0,
+          "rxPps": 12.000068652392759,
+          "txPps": 0.0,
+          "rxUtil": 0.0016520094511460698,
+          "txUtil": 0.0,
+          "rxErrors": 0,
+          "txErrors": 0,
+          "rxDropped": 0,
+          "txDropped": 0,
+          "counters": {
+            "rx_bytes": 18930494,
+            "rx_packets": 14488,
+            "rx_errors": 0,
+            "rx_dropped": 0,
+            "tx_bytes": 1048,
+            "tx_packets": 9,
+            "tx_errors": 0,
+            "tx_dropped": 2
+          },
+          "reset": false
+        },
+        {
+          "name": "lo",
+          "present": true,
+          "operState": "unknown",
+          "speedMbps": null,
+          "rxBps": 83188719242.66278,
+          "txBps": 83188719242.66278,
+          "rxPps": 362947.0764202242,
+          "txPps": 362947.0764202242,
+          "rxUtil": null,
+          "txUtil": null,
+          "rxErrors": 0,
+          "txErrors": 0,
+          "rxDropped": 0,
+          "txDropped": 0,
+          "counters": {
+            "rx_bytes": 119068816505,
+            "rx_packets": 4331508,
+            "rx_errors": 0,
+            "rx_dropped": 0,
+            "tx_bytes": 119068816505,
+            "tx_packets": 4331508,
+            "tx_errors": 0,
+            "tx_dropped": 0
+          },
+          "reset": false
+        },
+        {
+          "name": "bond0",
+          "present": true,
+          "operState": "up",
+          "speedMbps": 2000,
+          "rxBps": 18824.10769272011,
+          "txBps": 68984.39465972185,
+          "rxPps": 15.00008581549095,
+          "txPps": 12.000068652392759,
+          "rxUtil": 0.0009412053846360055,
+          "txUtil": 0.0034492197329860923,
+          "rxErrors": 0,
+          "txErrors": 0,
+          "rxDropped": 0,
+          "txDropped": 0,
+          "counters": {
+            "rx_bytes": 815879876,
+            "rx_packets": 703747,
+            "rx_errors": 0,
+            "rx_dropped": 0,
+            "tx_bytes": 206824905,
+            "tx_packets": 320723,
+            "tx_errors": 0,
+            "tx_dropped": 61
+          },
+          "reset": false
+        }
+      ]
+    },
+    {
+      "t": 1796315150776.2898,
+      "elapsedS": 0.999994128,
+      "seq": 7,
+      "ifaces": [
+        {
+          "name": "enp2s0",
+          "present": true,
+          "operState": "up",
+          "speedMbps": 1000,
+          "rxBps": 2304.0135291674433,
+          "txBps": 1840.0108045434442,
+          "rxPps": 3.0000176161034418,
+          "txPps": 3.0000176161034418,
+          "rxUtil": 0.00023040135291674434,
+          "txUtil": 0.00018400108045434443,
+          "rxErrors": 0,
+          "txErrors": 0,
+          "rxDropped": 0,
+          "txDropped": 0,
+          "counters": {
+            "rx_bytes": 625621419,
+            "rx_packets": 998799,
+            "rx_errors": 0,
+            "rx_dropped": 0,
+            "tx_bytes": 260737158,
+            "tx_packets": 331037,
+            "tx_errors": 0,
+            "tx_dropped": 8
+          },
+          "reset": false
+        },
+        {
+          "name": "enp4s0f4u1",
+          "present": true,
+          "operState": "up",
+          "speedMbps": 1000,
+          "rxBps": 1744.010240828134,
+          "txBps": 0.0,
+          "rxPps": 2.0000117440689613,
+          "txPps": 0.0,
+          "rxUtil": 0.0001744010240828134,
+          "txUtil": 0.0,
+          "rxErrors": 0,
+          "txErrors": 0,
+          "rxDropped": 0,
+          "txDropped": 0,
+          "counters": {
+            "rx_bytes": 18930712,
+            "rx_packets": 14490,
+            "rx_errors": 0,
+            "rx_dropped": 0,
+            "tx_bytes": 1048,
+            "tx_packets": 9,
+            "tx_errors": 0,
+            "tx_dropped": 2
+          },
+          "reset": false
+        },
+        {
+          "name": "lo",
+          "present": true,
+          "operState": "unknown",
+          "speedMbps": null,
+          "rxBps": 85633358519.08122,
+          "txBps": 85633358519.08122,
+          "rxPps": 382770.2476268941,
+          "txPps": 382770.2476268941,
+          "rxUtil": null,
+          "txUtil": null,
+          "rxErrors": 0,
+          "txErrors": 0,
+          "rxDropped": 0,
+          "txDropped": 0,
+          "counters": {
+            "rx_bytes": 129772923465,
+            "rx_packets": 4714276,
+            "rx_errors": 0,
+            "rx_dropped": 0,
+            "tx_bytes": 129772923465,
+            "tx_packets": 4714276,
+            "tx_errors": 0,
+            "tx_dropped": 0
+          },
+          "reset": false
+        },
+        {
+          "name": "bond0",
+          "present": true,
+          "operState": "up",
+          "speedMbps": 2000,
+          "rxBps": 4048.0237699955774,
+          "txBps": 1840.0108045434442,
+          "rxPps": 5.000029360172403,
+          "txPps": 3.0000176161034418,
+          "rxUtil": 0.00020240118849977886,
+          "txUtil": 9.200054022717221e-05,
+          "rxErrors": 0,
+          "txErrors": 0,
+          "rxDropped": 0,
+          "txDropped": 0,
+          "counters": {
+            "rx_bytes": 815880382,
+            "rx_packets": 703752,
+            "rx_errors": 0,
+            "rx_dropped": 0,
+            "tx_bytes": 206825135,
+            "tx_packets": 320726,
+            "tx_errors": 0,
+            "tx_dropped": 61
+          },
+          "reset": false
+        }
+      ]
+    },
+    {
+      "t": 1796315151776.2937,
+      "elapsedS": 1.0000039170000008,
+      "seq": 8,
+      "ifaces": [
+        {
+          "name": "enp2s0",
+          "present": true,
+          "operState": "up",
+          "speedMbps": 1000,
+          "rxBps": 2831.9889070994486,
+          "txBps": 2895.9886564124304,
+          "rxPps": 3.999984332061368,
+          "txPps": 4.99998041507671,
+          "rxUtil": 0.0002831988907099449,
+          "txUtil": 0.00028959886564124305,
+          "rxErrors": 0,
+          "txErrors": 0,
+          "rxDropped": 0,
+          "txDropped": 0,
+          "counters": {
+            "rx_bytes": 625621773,
+            "rx_packets": 998803,
+            "rx_errors": 0,
+            "rx_dropped": 0,
+            "tx_bytes": 260737520,
+            "tx_packets": 331042,
+            "tx_errors": 0,
+            "tx_dropped": 8
+          },
+          "reset": false
+        },
+        {
+          "name": "enp4s0f4u1",
+          "present": true,
+          "operState": "up",
+          "speedMbps": 1000,
+          "rxBps": 2495.9902232062936,
+          "txBps": 0.0,
+          "rxPps": 2.999988249046026,
+          "txPps": 0.0,
+          "rxUtil": 0.0002495990223206294,
+          "txUtil": 0.0,
+          "rxErrors": 0,
+          "txErrors": 0,
+          "rxDropped": 0,
+          "txDropped": 0,
+          "counters": {
+            "rx_bytes": 18931024,
+            "rx_packets": 14493,
+            "rx_errors": 0,
+            "rx_dropped": 0,
+            "tx_bytes": 1048,
+            "tx_packets": 9,
+            "tx_errors": 0,
+            "tx_dropped": 2
+          },
+          "reset": false
+        },
+        {
+          "name": "lo",
+          "present": true,
+          "operState": "unknown",
+          "speedMbps": null,
+          "rxBps": 83738708963.47693,
+          "txBps": 83738708963.47693,
+          "rxPps": 366064.5661250942,
+          "txPps": 366064.5661250942,
+          "rxUtil": null,
+          "txUtil": null,
+          "rxErrors": 0,
+          "txErrors": 0,
+          "rxDropped": 0,
+          "txDropped": 0,
+          "counters": {
+            "rx_bytes": 140240303086,
+            "rx_packets": 5080342,
+            "rx_errors": 0,
+            "rx_dropped": 0,
+            "tx_bytes": 140240303086,
+            "tx_packets": 5080342,
+            "tx_errors": 0,
+            "tx_dropped": 0
+          },
+          "reset": false
+        },
+        {
+          "name": "bond0",
+          "present": true,
+          "operState": "up",
+          "speedMbps": 2000,
+          "rxBps": 5327.979130305743,
+          "txBps": 2895.9886564124304,
+          "rxPps": 6.999972581107394,
+          "txPps": 4.99998041507671,
+          "rxUtil": 0.0002663989565152871,
+          "txUtil": 0.00014479943282062153,
+          "rxErrors": 0,
+          "txErrors": 0,
+          "rxDropped": 0,
+          "txDropped": 0,
+          "counters": {
+            "rx_bytes": 815881048,
+            "rx_packets": 703759,
+            "rx_errors": 0,
+            "rx_dropped": 0,
+            "tx_bytes": 206825497,
+            "tx_packets": 320731,
+            "tx_errors": 0,
+            "tx_dropped": 61
+          },
+          "reset": false
+        }
+      ]
+    },
+    {
+      "t": 1796315152776.2913,
+      "elapsedS": 0.9999973949999994,
+      "seq": 9,
+      "ifaces": [
+        {
+          "name": "enp2s0",
+          "present": true,
+          "operState": "up",
+          "speedMbps": 1000,
+          "rxBps": 2304.0060019356365,
+          "txBps": 2064.0053767340078,
+          "rxPps": 3.0000078150203597,
+          "txPps": 3.0000078150203597,
+          "rxUtil": 0.00023040060019356365,
+          "txUtil": 0.00020640053767340079,
+          "rxErrors": 0,
+          "txErrors": 0,
+          "rxDropped": 0,
+          "txDropped": 0,
+          "counters": {
+            "rx_bytes": 625622061,
+            "rx_packets": 998806,
+            "rx_errors": 0,
+            "rx_dropped": 0,
+            "tx_bytes": 260737778,
+            "tx_packets": 331045,
+            "tx_errors": 0,
+            "tx_dropped": 8
+          },
+          "reset": false
+        },
+        {
+          "name": "enp4s0f4u1",
+          "present": true,
+          "operState": "up",
+          "speedMbps": 1000,
+          "rxBps": 2240.0058352152023,
+          "txBps": 0.0,
+          "rxPps": 3.0000078150203597,
+          "txPps": 0.0,
+          "rxUtil": 0.00022400058352152022,
+          "txUtil": 0.0,
+          "rxErrors": 0,
+          "txErrors": 0,
+          "rxDropped": 0,
+          "txDropped": 0,
+          "counters": {
+            "rx_bytes": 18931304,
+            "rx_packets": 14496,
+            "rx_errors": 0,
+            "rx_dropped": 0,
+            "tx_bytes": 1048,
+            "tx_packets": 9,
+            "tx_errors": 0,
+            "tx_dropped": 2
+          },
+          "reset": false
+        },
+        {
+          "name": "lo",
+          "present": true,
+          "operState": "unknown",
+          "speedMbps": null,
+          "rxBps": 84409691791.24716,
+          "txBps": 84409691791.24716,
+          "rxPps": 380014.989939049,
+          "txPps": 380014.989939049,
+          "rxUtil": null,
+          "txUtil": null,
+          "rxErrors": 0,
+          "txErrors": 0,
+          "rxDropped": 0,
+          "txDropped": 0,
+          "counters": {
+            "rx_bytes": 150791487074,
+            "rx_packets": 5460356,
+            "rx_errors": 0,
+            "rx_dropped": 0,
+            "tx_bytes": 150791487074,
+            "tx_packets": 5460356,
+            "tx_errors": 0,
+            "tx_dropped": 0
+          },
+          "reset": false
+        },
+        {
+          "name": "bond0",
+          "present": true,
+          "operState": "up",
+          "speedMbps": 2000,
+          "rxBps": 4544.011837150839,
+          "txBps": 2064.0053767340078,
+          "rxPps": 6.0000156300407195,
+          "txPps": 3.0000078150203597,
+          "rxUtil": 0.00022720059185754192,
+          "txUtil": 0.00010320026883670039,
+          "rxErrors": 0,
+          "txErrors": 0,
+          "rxDropped": 0,
+          "txDropped": 0,
+          "counters": {
+            "rx_bytes": 815881616,
+            "rx_packets": 703765,
+            "rx_errors": 0,
+            "rx_dropped": 0,
+            "tx_bytes": 206825755,
+            "tx_packets": 320734,
+            "tx_errors": 0,
+            "tx_dropped": 61
+          },
+          "reset": false
+        }
+      ]
+    },
+    {
+      "t": 1796315153776.325,
+      "elapsedS": 1.0000338739999997,
+      "seq": 10,
+      "ifaces": [
+        {
+          "name": "enp2s0",
+          "present": true,
+          "operState": "up",
+          "speedMbps": 1000,
+          "rxBps": 2303.9219569476313,
+          "txBps": 1839.9376739512331,
+          "rxPps": 2.999898381442228,
+          "txPps": 2.999898381442228,
+          "rxUtil": 0.00023039219569476313,
+          "txUtil": 0.00018399376739512333,
+          "rxErrors": 0,
+          "txErrors": 0,
+          "rxDropped": 0,
+          "txDropped": 0,
+          "counters": {
+            "rx_bytes": 625622349,
+            "rx_packets": 998809,
+            "rx_errors": 0,
+            "rx_dropped": 0,
+            "tx_bytes": 260738008,
+            "tx_packets": 331048,
+            "tx_errors": 0,
+            "tx_dropped": 8
+          },
+          "reset": false
+        },
+        {
+          "name": "enp4s0f4u1",
+          "present": true,
+          "operState": "up",
+          "speedMbps": 1000,
+          "rxBps": 1751.9406547622611,
+          "txBps": 0.0,
+          "rxPps": 1.9999322542948188,
+          "txPps": 0.0,
+          "rxUtil": 0.00017519406547622613,
+          "txUtil": 0.0,
+          "rxErrors": 0,
+          "txErrors": 0,
+          "rxDropped": 0,
+          "txDropped": 0,
+          "counters": {
+            "rx_bytes": 18931523,
+            "rx_packets": 14498,
+            "rx_errors": 0,
+            "rx_dropped": 0,
+            "tx_bytes": 1048,
+            "tx_packets": 9,
+            "tx_errors": 0,
+            "tx_dropped": 2
+          },
+          "reset": false
+        },
+        {
+          "name": "lo",
+          "present": true,
+          "operState": "unknown",
+          "speedMbps": null,
+          "rxBps": 80103069772.61455,
+          "txBps": 80103069772.61455,
+          "rxPps": 359034.83805389586,
+          "txPps": 359034.83805389586,
+          "rxUtil": null,
+          "txUtil": null,
+          "rxErrors": 0,
+          "txErrors": 0,
+          "rxDropped": 0,
+          "txDropped": 0,
+          "counters": {
+            "rx_bytes": 160804709972,
+            "rx_packets": 5819403,
+            "rx_errors": 0,
+            "rx_dropped": 0,
+            "tx_bytes": 160804709972,
+            "tx_packets": 5819403,
+            "tx_errors": 0,
+            "tx_dropped": 0
+          },
+          "reset": false
+        },
+        {
+          "name": "bond0",
+          "present": true,
+          "operState": "up",
+          "speedMbps": 2000,
+          "rxBps": 4055.8626117098925,
+          "txBps": 1839.9376739512331,
+          "rxPps": 4.999830635737046,
+          "txPps": 2.999898381442228,
+          "rxUtil": 0.00020279313058549464,
+          "txUtil": 9.199688369756166e-05,
+          "rxErrors": 0,
+          "txErrors": 0,
+          "rxDropped": 0,
+          "txDropped": 0,
+          "counters": {
+            "rx_bytes": 815882123,
+            "rx_packets": 703770,
+            "rx_errors": 0,
+            "rx_dropped": 0,
+            "tx_bytes": 206825985,
+            "tx_packets": 320737,
+            "tx_errors": 0,
+            "tx_dropped": 61
+          },
+          "reset": false
+        }
+      ]
+    },
+    {
+      "t": 1796315154776.3076,
+      "elapsedS": 0.9999824960000012,
+      "seq": 11,
+      "ifaces": [
+        {
+          "name": "enp2s0",
+          "present": true,
+          "operState": "up",
+          "speedMbps": 1000,
+          "rxBps": 2304.040329921932,
+          "txBps": 1312.0229656499891,
+          "rxPps": 3.0000525129191824,
+          "txPps": 2.0000350086127883,
+          "rxUtil": 0.00023040403299219318,
+          "txUtil": 0.00013120229656499893,
+          "rxErrors": 0,
+          "txErrors": 0,
+          "rxDropped": 0,
+          "txDropped": 0,
+          "counters": {
+            "rx_bytes": 625622637,
+            "rx_packets": 998812,
+            "rx_errors": 0,
+            "rx_dropped": 0,
+            "tx_bytes": 260738172,
+            "tx_packets": 331050,
+            "tx_errors": 0,
+            "tx_dropped": 8
+          },
+          "reset": false
+        },
+        {
+          "name": "enp4s0f4u1",
+          "present": true,
+          "operState": "up",
+          "speedMbps": 1000,
+          "rxBps": 992.017364271943,
+          "txBps": 0.0,
+          "rxPps": 1.0000175043063941,
+          "txPps": 0.0,
+          "rxUtil": 9.920173642719429e-05,
+          "txUtil": 0.0,
+          "rxErrors": 0,
+          "txErrors": 0,
+          "rxDropped": 0,
+          "txDropped": 0,
+          "counters": {
+            "rx_bytes": 18931647,
+            "rx_packets": 14499,
+            "rx_errors": 0,
+            "rx_dropped": 0,
+            "tx_bytes": 1048,
+            "tx_packets": 9,
+            "tx_errors": 0,
+            "tx_dropped": 2
+          },
+          "reset": false
+        },
+        {
+          "name": "lo",
+          "present": true,
+          "operState": "unknown",
+          "speedMbps": null,
+          "rxBps": 79387725090.7399,
+          "txBps": 79387725090.7399,
+          "rxPps": 352448.1692527542,
+          "txPps": 352448.1692527542,
+          "rxUtil": null,
+          "txUtil": null,
+          "rxErrors": 0,
+          "txErrors": 0,
+          "rxDropped": 0,
+          "txDropped": 0,
+          "counters": {
+            "rx_bytes": 170728001908,
+            "rx_packets": 6171845,
+            "rx_errors": 0,
+            "rx_dropped": 0,
+            "tx_bytes": 170728001908,
+            "tx_packets": 6171845,
+            "tx_errors": 0,
+            "tx_dropped": 0
+          },
+          "reset": false
+        },
+        {
+          "name": "bond0",
+          "present": true,
+          "operState": "up",
+          "speedMbps": 2000,
+          "rxBps": 3296.0576941938752,
+          "txBps": 1312.0229656499891,
+          "rxPps": 4.0000700172255765,
+          "txPps": 2.0000350086127883,
+          "rxUtil": 0.00016480288470969377,
+          "txUtil": 6.560114828249946e-05,
+          "rxErrors": 0,
+          "txErrors": 0,
+          "rxDropped": 0,
+          "txDropped": 0,
+          "counters": {
+            "rx_bytes": 815882535,
+            "rx_packets": 703774,
+            "rx_errors": 0,
+            "rx_dropped": 0,
+            "tx_bytes": 206826149,
+            "tx_packets": 320739,
+            "tx_errors": 0,
+            "tx_dropped": 61
+          },
+          "reset": false
+        }
+      ]
+    },
+    {
+      "t": 1796315155776.2947,
+      "elapsedS": 0.9999870449999992,
+      "seq": 12,
+      "ifaces": [
+        {
+          "name": "enp2s0",
+          "present": true,
+          "operState": "up",
+          "speedMbps": 1000,
+          "rxBps": 1776.0230083780748,
+          "txBps": 1312.0169971801995,
+          "rxPps": 2.00002591033567,
+          "txPps": 2.00002591033567,
+          "rxUtil": 0.00017760230083780748,
+          "txUtil": 0.00013120169971801994,
+          "rxErrors": 0,
+          "txErrors": 0,
+          "rxDropped": 0,
+          "txDropped": 0,
+          "counters": {
+            "rx_bytes": 625622859,
+            "rx_packets": 998814,
+            "rx_errors": 0,
+            "rx_dropped": 0,
+            "tx_bytes": 260738336,
+            "tx_packets": 331052,
+            "tx_errors": 0,
+            "tx_dropped": 8
+          },
+          "reset": false
+        },
+        {
+          "name": "enp4s0f4u1",
+          "present": true,
+          "operState": "up",
+          "speedMbps": 1000,
+          "rxBps": 992.0128515264922,
+          "txBps": 0.0,
+          "rxPps": 1.000012955167835,
+          "txPps": 0.0,
+          "rxUtil": 9.920128515264923e-05,
+          "txUtil": 0.0,
+          "rxErrors": 0,
+          "txErrors": 0,
+          "rxDropped": 0,
+          "txDropped": 0,
+          "counters": {
+            "rx_bytes": 18931771,
+            "rx_packets": 14500,
+            "rx_errors": 0,
+            "rx_dropped": 0,
+            "tx_bytes": 1048,
+            "tx_packets": 9,
+            "tx_errors": 0,
+            "tx_dropped": 2
+          },
+          "reset": false
+        },
+        {
+          "name": "lo",
+          "present": true,
+          "operState": "unknown",
+          "speedMbps": null,
+          "rxBps": 79530977251.81036,
+          "txBps": 79530977251.81036,
+          "rxPps": 356123.6135814142,
+          "txPps": 356123.6135814142,
+          "rxUtil": null,
+          "txUtil": null,
+          "rxErrors": 0,
+          "txErrors": 0,
+          "rxDropped": 0,
+          "txDropped": 0,
+          "counters": {
+            "rx_bytes": 180669245274,
+            "rx_packets": 6527964,
+            "rx_errors": 0,
+            "rx_dropped": 0,
+            "tx_bytes": 180669245274,
+            "tx_packets": 6527964,
+            "tx_errors": 0,
+            "tx_dropped": 0
+          },
+          "reset": false
+        },
+        {
+          "name": "bond0",
+          "present": true,
+          "operState": "up",
+          "speedMbps": 2000,
+          "rxBps": 2768.035859904567,
+          "txBps": 1312.0169971801995,
+          "rxPps": 3.000038865503505,
+          "txPps": 2.00002591033567,
+          "rxUtil": 0.00013840179299522834,
+          "txUtil": 6.560084985900997e-05,
+          "rxErrors": 0,
+          "txErrors": 0,
+          "rxDropped": 0,
+          "txDropped": 0,
+          "counters": {
+            "rx_bytes": 815882881,
+            "rx_packets": 703777,
+            "rx_errors": 0,
+            "rx_dropped": 0,
+            "tx_bytes": 206826313,
+            "tx_packets": 320741,
+            "tx_errors": 0,
+            "tx_dropped": 61
+          },
+          "reset": false
+        }
+      ]
+    },
+    {
+      "t": 1796315156776.3203,
+      "elapsedS": 1.0000257379999997,
+      "seq": 13,
+      "ifaces": [
+        {
+          "name": "enp2s0",
+          "present": true,
+          "operState": "up",
+          "speedMbps": 1000,
+          "rxBps": 2303.9407011742337,
+          "txBps": 783.9798219273434,
+          "rxPps": 2.9999227879872836,
+          "txPps": 0.9999742626624278,
+          "rxUtil": 0.00023039407011742337,
+          "txUtil": 7.839798219273435e-05,
+          "rxErrors": 0,
+          "txErrors": 0,
+          "rxDropped": 0,
+          "txDropped": 0,
+          "counters": {
+            "rx_bytes": 625623147,
+            "rx_packets": 998817,
+            "rx_errors": 0,
+            "rx_dropped": 0,
+            "tx_bytes": 260738434,
+            "tx_packets": 331053,
+            "tx_errors": 0,
+            "tx_dropped": 8
+          },
+          "reset": false
+        },
+        {
+          "name": "enp4s0f4u1",
+          "present": true,
+          "operState": "up",
+          "speedMbps": 1000,
+          "rxBps": 991.9744685611284,
+          "txBps": 0.0,
+          "rxPps": 0.9999742626624278,
+          "txPps": 0.0,
+          "rxUtil": 9.919744685611285e-05,
+          "txUtil": 0.0,
+          "rxErrors": 0,
+          "txErrors": 0,
+          "rxDropped": 0,
+          "txDropped": 0,
+          "counters": {
+            "rx_bytes": 18931895,
+            "rx_packets": 14501,
+            "rx_errors": 0,
+            "rx_dropped": 0,
+            "tx_bytes": 1048,
+            "tx_packets": 9,
+            "tx_errors": 0,
+            "tx_dropped": 2
+          },
+          "reset": false
+        },
+        {
+          "name": "lo",
+          "present": true,
+          "operState": "unknown",
+          "speedMbps": null,
+          "rxBps": 3515196157.8812895,
+          "txBps": 3515196157.8812895,
+          "rxPps": 15935.58984978845,
+          "txPps": 15935.58984978845,
+          "rxUtil": null,
+          "txUtil": null,
+          "rxErrors": 0,
+          "txErrors": 0,
+          "rxDropped": 0,
+          "txDropped": 0,
+          "counters": {
+            "rx_bytes": 181108656103,
+            "rx_packets": 6543900,
+            "rx_errors": 0,
+            "rx_dropped": 0,
+            "tx_bytes": 181108656103,
+            "tx_packets": 6543900,
+            "tx_errors": 0,
+            "tx_dropped": 0
+          },
+          "reset": false
+        },
+        {
+          "name": "bond0",
+          "present": true,
+          "operState": "up",
+          "speedMbps": 2000,
+          "rxBps": 3295.9151697353623,
+          "txBps": 783.9798219273434,
+          "rxPps": 3.9998970506497113,
+          "txPps": 0.9999742626624278,
+          "rxUtil": 0.0001647957584867681,
+          "txUtil": 3.919899109636717e-05,
+          "rxErrors": 0,
+          "txErrors": 0,
+          "rxDropped": 0,
+          "txDropped": 0,
+          "counters": {
+            "rx_bytes": 815883293,
+            "rx_packets": 703781,
+            "rx_errors": 0,
+            "rx_dropped": 0,
+            "tx_bytes": 206826411,
+            "tx_packets": 320742,
+            "tx_errors": 0,
+            "tx_dropped": 61
+          },
+          "reset": false
+        }
+      ]
+    },
+    {
+      "t": 1796315157776.3262,
+      "elapsedS": 1.0000059710000002,
+      "seq": 14,
+      "ifaces": [
+        {
+          "name": "enp2s0",
+          "present": true,
+          "operState": "up",
+          "speedMbps": 1000,
+          "rxBps": 2303.9862428981432,
+          "txBps": 1311.992166094776,
+          "rxPps": 2.9999820871069574,
+          "txPps": 1.9999880580713048,
+          "rxUtil": 0.0002303986242898143,
+          "txUtil": 0.0001311992166094776,
+          "rxErrors": 0,
+          "txErrors": 0,
+          "rxDropped": 0,
+          "txDropped": 0,
+          "counters": {
+            "rx_bytes": 625623435,
+            "rx_packets": 998820,
+            "rx_errors": 0,
+            "rx_dropped": 0,
+            "tx_bytes": 260738598,
+            "tx_packets": 331055,
+            "tx_errors": 0,
+            "tx_dropped": 8
+          },
+          "reset": false
+        },
+        {
+          "name": "enp4s0f4u1",
+          "present": true,
+          "operState": "up",
+          "speedMbps": 1000,
+          "rxBps": 991.9940768033672,
+          "txBps": 0.0,
+          "rxPps": 0.9999940290356524,
+          "txPps": 0.0,
+          "rxUtil": 9.919940768033672e-05,
+          "txUtil": 0.0,
+          "rxErrors": 0,
+          "txErrors": 0,
+          "rxDropped": 0,
+          "txDropped": 0,
+          "counters": {
+            "rx_bytes": 18932019,
+            "rx_packets": 14502,
+            "rx_errors": 0,
+            "rx_dropped": 0,
+            "tx_bytes": 1048,
+            "tx_packets": 9,
+            "tx_errors": 0,
+            "tx_dropped": 2
+          },
+          "reset": false
+        },
+        {
+          "name": "lo",
+          "present": true,
+          "operState": "unknown",
+          "speedMbps": null,
+          "rxBps": 0.0,
+          "txBps": 0.0,
+          "rxPps": 0.0,
+          "txPps": 0.0,
+          "rxUtil": null,
+          "txUtil": null,
+          "rxErrors": 0,
+          "txErrors": 0,
+          "rxDropped": 0,
+          "txDropped": 0,
+          "counters": {
+            "rx_bytes": 181108656103,
+            "rx_packets": 6543900,
+            "rx_errors": 0,
+            "rx_dropped": 0,
+            "tx_bytes": 181108656103,
+            "tx_packets": 6543900,
+            "tx_errors": 0,
+            "tx_dropped": 0
+          },
+          "reset": false
+        },
+        {
+          "name": "bond0",
+          "present": true,
+          "operState": "up",
+          "speedMbps": 2000,
+          "rxBps": 3295.9803197015103,
+          "txBps": 1311.992166094776,
+          "rxPps": 3.9999761161426095,
+          "txPps": 1.9999880580713048,
+          "rxUtil": 0.00016479901598507552,
+          "txUtil": 6.55996083047388e-05,
+          "rxErrors": 0,
+          "txErrors": 0,
+          "rxDropped": 0,
+          "txDropped": 0,
+          "counters": {
+            "rx_bytes": 815883705,
+            "rx_packets": 703785,
+            "rx_errors": 0,
+            "rx_dropped": 0,
+            "tx_bytes": 206826575,
+            "tx_packets": 320744,
+            "tx_errors": 0,
+            "tx_dropped": 61
+          },
+          "reset": false
+        }
+      ]
+    }
+  ],
+  "iperf": {
+    "testId": "b853929a-4c5d-4bd5-bfc8-afd39c44ebc2",
+    "config": {
+      "host": "127.0.0.1",
+      "port": 5399,
+      "protocol": "tcp",
+      "durationS": 12,
+      "parallel": 4,
+      "direction": "upload",
+      "bitrate": null,
+      "bindAddress": null,
+      "bindDevice": null,
+      "intervalS": 1.0,
+      "omitS": null,
+      "connectTimeoutMs": 5000
+    },
+    "command": [
+      "/usr/bin/iperf3",
+      "--client",
+      "127.0.0.1",
+      "--port",
+      "5399",
+      "--time",
+      "12",
+      "--interval",
+      "1",
+      "--parallel",
+      "4",
+      "--connect-timeout",
+      "5000",
+      "--json-stream",
+      "--forceflush"
+    ],
+    "version": "3.22",
+    "streaming": true,
+    "startInfo": {
+      "version": "iperf 3.22",
+      "systemInfo": "Linux zumi-lab 7.2.15-300.fc45.x86_64 #1 SMP PREEMPT_DYNAMIC Sun Nov  1 16:11:16 UTC 2026 x86_64",
+      "remoteHost": "127.0.0.1",
+      "remotePort": 5399,
+      "protocol": "TCP",
+      "numStreams": 4,
+      "duration": 12,
+      "reverse": false,
+      "bidir": false,
+      "blksize": 131072,
+      "tcpMssDefault": 32768,
+      "timestampMs": 1796315143810.0,
+      "connected": [
+        {
+          "localHost": "127.0.0.1",
+          "localPort": 45522,
+          "remoteHost": "127.0.0.1",
+          "remotePort": 5399
+        },
+        {
+          "localHost": "127.0.0.1",
+          "localPort": 45538,
+          "remoteHost": "127.0.0.1",
+          "remotePort": 5399
+        },
+        {
+          "localHost": "127.0.0.1",
+          "localPort": 45552,
+          "remoteHost": "127.0.0.1",
+          "remotePort": 5399
+        },
+        {
+          "localHost": "127.0.0.1",
+          "localPort": 45566,
+          "remoteHost": "127.0.0.1",
+          "remotePort": 5399
+        }
+      ]
+    },
+    "intervals": [
+      {
+        "tStart": 1796315143823.9731,
+        "tEnd": 1796315144824.361,
+        "report": {
+          "sum": {
+            "start": 0.0,
+            "end": 1.000388,
+            "seconds": 1.0003880262374878,
+            "bytes": 6439960576,
+            "bps": 51499701372.64463,
+            "retransmits": 23,
+            "jitterMs": null,
+            "lostPackets": null,
+            "packets": null,
+            "lostPercent": null,
+            "sender": true
+          },
+          "reverse": null,
+          "omitted": false,
+          "streams": [
+            {
+              "socket": 4,
+              "bps": 12840073714.507494,
+              "bytes": 1605632000,
+              "retransmits": 0,
+              "rttUs": 78,
+              "sndCwnd": 2815769,
+              "jitterMs": null,
+              "lostPackets": null,
+              "packets": null,
+              "sender": true
+            },
+            {
+              "socket": 6,
+              "bps": 12564693476.976587,
+              "bytes": 1574305792,
+              "retransmits": 0,
+              "rttUs": 61,
+              "sndCwnd": 3012218,
+              "jitterMs": null,
+              "lostPackets": null,
+              "packets": null,
+              "sender": true
+            },
+            {
+              "socket": 8,
+              "bps": 13015075614.083204,
+              "bytes": 1631846400,
+              "retransmits": 0,
+              "rttUs": 75,
+              "sndCwnd": 2291905,
+              "jitterMs": null,
+              "lostPackets": null,
+              "packets": null,
+              "sender": true
+            },
+            {
+              "socket": 11,
+              "bps": 12919215670.173956,
+              "bytes": 1628176384,
+              "retransmits": 23,
+              "rttUs": 81,
+              "sndCwnd": 1899007,
+              "jitterMs": null,
+              "lostPackets": null,
+              "packets": null,
+              "sender": true
+            }
+          ]
+        }
+      },
+      {
+        "tStart": 1796315144828.8801,
+        "tEnd": 1796315145828.9182,
+        "report": {
+          "sum": {
+            "start": 1.000388,
+            "end": 2.000426,
+            "seconds": 1.0000380277633667,
+            "bytes": 7231504384,
+            "bps": 57849835172.15727,
+            "retransmits": 13,
+            "jitterMs": null,
+            "lostPackets": null,
+            "packets": null,
+            "lostPercent": null,
+            "sender": true
+          },
+          "reverse": null,
+          "omitted": false,
+          "streams": [
+            {
+              "socket": 4,
+              "bps": 14311469590.820972,
+              "bytes": 1789001728,
+              "retransmits": 0,
+              "rttUs": 62,
+              "sndCwnd": 3143184,
+              "jitterMs": null,
+              "lostPackets": null,
+              "packets": null,
+              "sender": true
+            },
+            {
+              "socket": 6,
+              "bps": 14520666600.013206,
+              "bytes": 1815085056,
+              "retransmits": 0,
+              "rttUs": 68,
+              "sndCwnd": 3339633,
+              "jitterMs": null,
+              "lostPackets": null,
+              "packets": null,
+              "sender": true
+            },
+            {
+              "socket": 8,
+              "bps": 14288736666.051022,
+              "bytes": 1793064960,
+              "retransmits": 0,
+              "rttUs": 63,
+              "sndCwnd": 3208667,
+              "jitterMs": null,
+              "lostPackets": null,
+              "packets": null,
+              "sender": true
+            },
+            {
+              "socket": 11,
+              "bps": 14692598786.769709,
+              "bytes": 1834352640,
+              "retransmits": 13,
+              "rttUs": 63,
+              "sndCwnd": 1899007,
+              "jitterMs": null,
+              "lostPackets": null,
+              "packets": null,
+              "sender": true
+            }
+          ]
+        }
+      },
+      {
+        "tStart": 1796315145822.585,
+        "tEnd": 1796315146822.55,
+        "report": {
+          "sum": {
+            "start": 2.000426,
+            "end": 3.000391,
+            "seconds": 0.999965012073517,
+            "bytes": 10277093376,
+            "bps": 82219623702.14957,
+            "retransmits": 8,
+            "jitterMs": null,
+            "lostPackets": null,
+            "packets": null,
+            "lostPercent": null,
+            "sender": true
+          },
+          "reverse": null,
+          "omitted": false,
+          "streams": [
+            {
+              "socket": 4,
+              "bps": 20466822459.67956,
+              "bytes": 2558263296,
+              "retransmits": 0,
+              "rttUs": 55,
+              "sndCwnd": 3994463,
+              "jitterMs": null,
+              "lostPackets": null,
+              "packets": null,
+              "sender": true
+            },
+            {
+              "socket": 6,
+              "bps": 20823922548.60415,
+              "bytes": 2603745280,
+              "retransmits": 1,
+              "rttUs": 55,
+              "sndCwnd": 3536082,
+              "jitterMs": null,
+              "lostPackets": null,
+              "packets": null,
+              "sender": true
+            },
+            {
+              "socket": 8,
+              "bps": 20733559806.626076,
+              "bytes": 2587623424,
+              "retransmits": 0,
+              "rttUs": 45,
+              "sndCwnd": 3339633,
+              "jitterMs": null,
+              "lostPackets": null,
+              "packets": null,
+              "sender": true
+            },
+            {
+              "socket": 11,
+              "bps": 20252520504.1232,
+              "bytes": 2527461376,
+              "retransmits": 7,
+              "rttUs": 49,
+              "sndCwnd": 2226422,
+              "jitterMs": null,
+              "lostPackets": null,
+              "packets": null,
+              "sender": true
+            }
+          ]
+        }
+      },
+      {
+        "tStart": 1796315146825.8965,
+        "tEnd": 1796315147825.8884,
+        "report": {
+          "sum": {
+            "start": 3.000391,
+            "end": 4.000383,
+            "seconds": 0.9999920129776,
+            "bytes": 10924457984,
+            "bps": 87396361908.70024,
+            "retransmits": 2,
+            "jitterMs": null,
+            "lostPackets": null,
+            "packets": null,
+            "lostPercent": null,
+            "sender": true
+          },
+          "reverse": null,
+          "omitted": false,
+          "streams": [
+            {
+              "socket": 4,
+              "bps": 21162529857.60001,
+              "bytes": 2645295104,
+              "retransmits": 0,
+              "rttUs": 42,
+              "sndCwnd": 4190912,
+              "jitterMs": null,
+              "lostPackets": null,
+              "packets": null,
+              "sender": true
+            },
+            {
+              "socket": 6,
+              "bps": 22174227055.0387,
+              "bytes": 2772041728,
+              "retransmits": 0,
+              "rttUs": 48,
+              "sndCwnd": 3536082,
+              "jitterMs": null,
+              "lostPackets": null,
+              "packets": null,
+              "sender": true
+            },
+            {
+              "socket": 8,
+              "bps": 22123682642.735363,
+              "bytes": 2768764928,
+              "retransmits": 0,
+              "rttUs": 46,
+              "sndCwnd": 3732531,
+              "jitterMs": null,
+              "lostPackets": null,
+              "packets": null,
+              "sender": true
+            },
+            {
+              "socket": 11,
+              "bps": 21869410135.866207,
+              "bytes": 2738356224,
+              "retransmits": 2,
+              "rttUs": 47,
+              "sndCwnd": 2619320,
+              "jitterMs": null,
+              "lostPackets": null,
+              "packets": null,
+              "sender": true
+            }
+          ]
+        }
+      },
+      {
+        "tStart": 1796315147825.0203,
+        "tEnd": 1796315148825.0273,
+        "report": {
+          "sum": {
+            "start": 4.000383,
+            "end": 5.00039,
+            "seconds": 1.0000070333480835,
+            "bytes": 10777657344,
+            "bps": 86220652332.14017,
+            "retransmits": 24,
+            "jitterMs": null,
+            "lostPackets": null,
+            "packets": null,
+            "lostPercent": null,
+            "sender": true
+          },
+          "reverse": null,
+          "omitted": false,
+          "streams": [
+            {
+              "socket": 4,
+              "bps": 21134949206.5455,
+              "bytes": 2641887232,
+              "retransmits": 0,
+              "rttUs": 55,
+              "sndCwnd": 4387361,
+              "jitterMs": null,
+              "lostPackets": null,
+              "packets": null,
+              "sender": true
+            },
+            {
+              "socket": 6,
+              "bps": 21879001016.8342,
+              "bytes": 2734555136,
+              "retransmits": 2,
+              "rttUs": 45,
+              "sndCwnd": 3667048,
+              "jitterMs": null,
+              "lostPackets": null,
+              "packets": null,
+              "sender": true
+            },
+            {
+              "socket": 8,
+              "bps": 21863868741.667717,
+              "bytes": 2734686208,
+              "retransmits": 0,
+              "rttUs": 52,
+              "sndCwnd": 4059946,
+              "jitterMs": null,
+              "lostPackets": null,
+              "packets": null,
+              "sender": true
+            },
+            {
+              "socket": 11,
+              "bps": 21325831332.961857,
+              "bytes": 2666528768,
+              "retransmits": 22,
+              "rttUs": 53,
+              "sndCwnd": 2881252,
+              "jitterMs": null,
+              "lostPackets": null,
+              "packets": null,
+              "sender": true
+            }
+          ]
+        }
+      },
+      {
+        "tStart": 1796315148822.6917,
+        "tEnd": 1796315149823.0186,
+        "report": {
+          "sum": {
+            "start": 5.00039,
+            "end": 6.000717,
+            "seconds": 1.0003269910812378,
+            "bytes": 10346299392,
+            "bps": 82743338802.17986,
+            "retransmits": 7,
+            "jitterMs": null,
+            "lostPackets": null,
+            "packets": null,
+            "lostPercent": null,
+            "sender": true
+          },
+          "reverse": null,
+          "omitted": false,
+          "streams": [
+            {
+              "socket": 4,
+              "bps": 21104079762.14005,
+              "bytes": 2638872576,
+              "retransmits": 0,
+              "rttUs": 61,
+              "sndCwnd": 4387361,
+              "jitterMs": null,
+              "lostPackets": null,
+              "packets": null,
+              "sender": true
+            },
+            {
+              "socket": 6,
+              "bps": 20639978400.01927,
+              "bytes": 2576220160,
+              "retransmits": 3,
+              "rttUs": 53,
+              "sndCwnd": 3798014,
+              "jitterMs": null,
+              "lostPackets": null,
+              "packets": null,
+              "sender": true
+            },
+            {
+              "socket": 8,
+              "bps": 20274790363.154724,
+              "bytes": 2524839936,
+              "retransmits": 0,
+              "rttUs": 46,
+              "sndCwnd": 4387361,
+              "jitterMs": null,
+              "lostPackets": null,
+              "packets": null,
+              "sender": true
+            },
+            {
+              "socket": 11,
+              "bps": 20921984287.978394,
+              "bytes": 2606366720,
+              "retransmits": 4,
+              "rttUs": 90,
+              "sndCwnd": 3470599,
+              "jitterMs": null,
+              "lostPackets": null,
+              "packets": null,
+              "sender": true
+            }
+          ]
+        }
+      },
+      {
+        "tStart": 1796315149832.9229,
+        "tEnd": 1796315150832.587,
+        "report": {
+          "sum": {
+            "start": 6.000717,
+            "end": 7.000381,
+            "seconds": 0.999664008617401,
+            "bytes": 10666770432,
+            "bps": 85362844636.1919,
+            "retransmits": 3,
+            "jitterMs": null,
+            "lostPackets": null,
+            "packets": null,
+            "lostPercent": null,
+            "sender": true
+          },
+          "reverse": null,
+          "omitted": false,
+          "streams": [
+            {
+              "socket": 4,
+              "bps": 21248143225.019833,
+              "bytes": 2655125504,
+              "retransmits": 0,
+              "rttUs": 44,
+              "sndCwnd": 4387361,
+              "jitterMs": null,
+              "lostPackets": null,
+              "packets": null,
+              "sender": true
+            },
+            {
+              "socket": 6,
+              "bps": 21327189472.66484,
+              "bytes": 2667839488,
+              "retransmits": 0,
+              "rttUs": 52,
+              "sndCwnd": 3798014,
+              "jitterMs": null,
+              "lostPackets": null,
+              "packets": null,
+              "sender": true
+            },
+            {
+              "socket": 8,
+              "bps": 21539618735.539707,
+              "bytes": 2689859584,
+              "retransmits": 0,
+              "rttUs": 50,
+              "sndCwnd": 4387361,
+              "jitterMs": null,
+              "lostPackets": null,
+              "packets": null,
+              "sender": true
+            },
+            {
+              "socket": 11,
+              "bps": 21138240769.924244,
+              "bytes": 2653945856,
+              "retransmits": 3,
+              "rttUs": 54,
+              "sndCwnd": 3470599,
+              "jitterMs": null,
+              "lostPackets": null,
+              "packets": null,
+              "sender": true
+            }
+          ]
+        }
+      },
+      {
+        "tStart": 1796315150824.7307,
+        "tEnd": 1796315151824.7446,
+        "report": {
+          "sum": {
+            "start": 7.000381,
+            "end": 8.000395,
+            "seconds": 1.0000139474868774,
+            "bytes": 10406723584,
+            "bps": 83252627507.07034,
+            "retransmits": 1,
+            "jitterMs": null,
+            "lostPackets": null,
+            "packets": null,
+            "lostPercent": null,
+            "sender": true
+          },
+          "reverse": null,
+          "omitted": false,
+          "streams": [
+            {
+              "socket": 4,
+              "bps": 20856934314.18235,
+              "bytes": 2607153152,
+              "retransmits": 0,
+              "rttUs": 55,
+              "sndCwnd": 4387361,
+              "jitterMs": null,
+              "lostPackets": null,
+              "packets": null,
+              "sender": true
+            },
+            {
+              "socket": 6,
+              "bps": 21201290721.66531,
+              "bytes": 2646212608,
+              "retransmits": 0,
+              "rttUs": 83,
+              "sndCwnd": 3798014,
+              "jitterMs": null,
+              "lostPackets": null,
+              "packets": null,
+              "sender": true
+            },
+            {
+              "socket": 8,
+              "bps": 20684438107.106937,
+              "bytes": 2580807680,
+              "retransmits": 0,
+              "rttUs": 47,
+              "sndCwnd": 4387361,
+              "jitterMs": null,
+              "lostPackets": null,
+              "packets": null,
+              "sender": true
+            },
+            {
+              "socket": 11,
+              "bps": 20643260343.96559,
+              "bytes": 2572550144,
+              "retransmits": 1,
+              "rttUs": 57,
+              "sndCwnd": 3470599,
+              "jitterMs": null,
+              "lostPackets": null,
+              "packets": null,
+              "sender": true
+            }
+          ]
+        }
+      },
+      {
+        "tStart": 1796315151820.3433,
+        "tEnd": 1796315152820.3352,
+        "report": {
+          "sum": {
+            "start": 8.000395,
+            "end": 9.000387,
+            "seconds": 0.9999920129776,
+            "bytes": 10431234048,
+            "bps": 83450538905.3235,
+            "retransmits": 0,
+            "jitterMs": null,
+            "lostPackets": null,
+            "packets": null,
+            "lostPercent": null,
+            "sender": true
+          },
+          "reverse": null,
+          "omitted": false,
+          "streams": [
+            {
+              "socket": 4,
+              "bps": 21191890220.101883,
+              "bytes": 2648965120,
+              "retransmits": 0,
+              "rttUs": 57,
+              "sndCwnd": 4387361,
+              "jitterMs": null,
+              "lostPackets": null,
+              "packets": null,
+              "sender": true
+            },
+            {
+              "socket": 6,
+              "bps": 20628283999.119537,
+              "bytes": 2578579456,
+              "retransmits": 0,
+              "rttUs": 48,
+              "sndCwnd": 3798014,
+              "jitterMs": null,
+              "lostPackets": null,
+              "packets": null,
+              "sender": true
+            },
+            {
+              "socket": 8,
+              "bps": 20399989190.63909,
+              "bytes": 2556952576,
+              "retransmits": 0,
+              "rttUs": 57,
+              "sndCwnd": 4387361,
+              "jitterMs": null,
+              "lostPackets": null,
+              "packets": null,
+              "sender": true
+            },
+            {
+              "socket": 11,
+              "bps": 21215944611.138214,
+              "bytes": 2646736896,
+              "retransmits": 0,
+              "rttUs": 65,
+              "sndCwnd": 3470599,
+              "jitterMs": null,
+              "lostPackets": null,
+              "packets": null,
+              "sender": true
+            }
+          ]
+        }
+      },
+      {
+        "tStart": 1796315152818.4824,
+        "tEnd": 1796315153818.4854,
+        "report": {
+          "sum": {
+            "start": 9.000387,
+            "end": 10.00039,
+            "seconds": 1.0000029802322388,
+            "bytes": 9996599296,
+            "bps": 79972556031.2103,
+            "retransmits": 0,
+            "jitterMs": null,
+            "lostPackets": null,
+            "packets": null,
+            "lostPercent": null,
+            "sender": true
+          },
+          "reverse": null,
+          "omitted": false,
+          "streams": [
+            {
+              "socket": 4,
+              "bps": 20008867600.927715,
+              "bytes": 2501115904,
+              "retransmits": 0,
+              "rttUs": 81,
+              "sndCwnd": 4387361,
+              "jitterMs": null,
+              "lostPackets": null,
+              "packets": null,
+              "sender": true
+            },
+            {
+              "socket": 6,
+              "bps": 20976821681.57113,
+              "bytes": 2624323584,
+              "retransmits": 0,
+              "rttUs": 76,
+              "sndCwnd": 3798014,
+              "jitterMs": null,
+              "lostPackets": null,
+              "packets": null,
+              "sender": true
+            },
+            {
+              "socket": 8,
+              "bps": 19237259865.23603,
+              "bytes": 2402418688,
+              "retransmits": 0,
+              "rttUs": 67,
+              "sndCwnd": 4387361,
+              "jitterMs": null,
+              "lostPackets": null,
+              "packets": null,
+              "sender": true
+            },
+            {
+              "socket": 11,
+              "bps": 19766176908.75077,
+              "bytes": 2468741120,
+              "retransmits": 0,
+              "rttUs": 53,
+              "sndCwnd": 3470599,
+              "jitterMs": null,
+              "lostPackets": null,
+              "packets": null,
+              "sender": true
+            }
+          ]
+        }
+      },
+      {
+        "tStart": 1796315153823.7185,
+        "tEnd": 1796315154823.8506,
+        "report": {
+          "sum": {
+            "start": 10.00039,
+            "end": 11.000522,
+            "seconds": 1.0001319646835327,
+            "bytes": 9957670912,
+            "bps": 79650856195.969,
+            "retransmits": 2,
+            "jitterMs": null,
+            "lostPackets": null,
+            "packets": null,
+            "lostPercent": null,
+            "sender": true
+          },
+          "reverse": null,
+          "omitted": false,
+          "streams": [
+            {
+              "socket": 4,
+              "bps": 19555458922.052013,
+              "bytes": 2444754944,
+              "retransmits": 0,
+              "rttUs": 68,
+              "sndCwnd": 4387361,
+              "jitterMs": null,
+              "lostPackets": null,
+              "packets": null,
+              "sender": true
+            },
+            {
+              "socket": 6,
+              "bps": 19619512649.939156,
+              "bytes": 2456027136,
+              "retransmits": 0,
+              "rttUs": 65,
+              "sndCwnd": 3928980,
+              "jitterMs": null,
+              "lostPackets": null,
+              "packets": null,
+              "sender": true
+            },
+            {
+              "socket": 8,
+              "bps": 20230610382.49264,
+              "bytes": 2540830720,
+              "retransmits": 0,
+              "rttUs": 59,
+              "sndCwnd": 4387361,
+              "jitterMs": null,
+              "lostPackets": null,
+              "packets": null,
+              "sender": true
+            },
+            {
+              "socket": 11,
+              "bps": 20024558623.61622,
+              "bytes": 2516058112,
+              "retransmits": 2,
+              "rttUs": 63,
+              "sndCwnd": 3470599,
+              "jitterMs": null,
+              "lostPackets": null,
+              "packets": null,
+              "sender": true
+            }
+          ]
+        }
+      },
+      {
+        "tStart": 1796315154816.977,
+        "tEnd": 1796315155817.408,
+        "report": {
+          "sum": {
+            "start": 11.000522,
+            "end": 12.000953,
+            "seconds": 1.000430941581726,
+            "bytes": 9915465728,
+            "bps": 79289556657.03986,
+            "retransmits": 4,
+            "jitterMs": null,
+            "lostPackets": null,
+            "packets": null,
+            "lostPercent": null,
+            "sender": true
+          },
+          "reverse": null,
+          "omitted": false,
+          "streams": [
+            {
+              "socket": 4,
+              "bps": 19571625420.784218,
+              "bytes": 2447507456,
+              "retransmits": 0,
+              "rttUs": 49,
+              "sndCwnd": 4387361,
+              "jitterMs": null,
+              "lostPackets": null,
+              "packets": null,
+              "sender": true
+            },
+            {
+              "socket": 6,
+              "bps": 20395454985.535988,
+              "bytes": 2544893952,
+              "retransmits": 0,
+              "rttUs": 61,
+              "sndCwnd": 4256395,
+              "jitterMs": null,
+              "lostPackets": null,
+              "packets": null,
+              "sender": true
+            },
+            {
+              "socket": 8,
+              "bps": 20343344878.973034,
+              "bytes": 2527068160,
+              "retransmits": 0,
+              "rttUs": 52,
+              "sndCwnd": 4387361,
+              "jitterMs": null,
+              "lostPackets": null,
+              "packets": null,
+              "sender": true
+            },
+            {
+              "socket": 11,
+              "bps": 19299165566.150852,
+              "bytes": 2395996160,
+              "retransmits": 4,
+              "rttUs": 47,
+              "sndCwnd": 3470599,
+              "jitterMs": null,
+              "lostPackets": null,
+              "packets": null,
+              "sender": true
+            }
+          ]
+        }
+      }
+    ],
+    "outcome": "completed",
+    "end": {
+      "sumSent": {
+        "start": 0.0,
+        "end": 12.000953,
+        "seconds": 12.000953,
+        "bytes": 117596487680,
+        "bps": 78391432867.0398,
+        "retransmits": 87,
+        "jitterMs": null,
+        "lostPackets": null,
+        "packets": null,
+        "lostPercent": null,
+        "sender": true
+      },
+      "sumReceived": {
+        "start": 0.0,
+        "end": 12.001169,
+        "seconds": 12.001169,
+        "bytes": 117596487680,
+        "bps": 78390021958.6942,
+        "retransmits": null,
+        "jitterMs": null,
+        "lostPackets": null,
+        "packets": null,
+        "lostPercent": null,
+        "sender": true
+      },
+      "sum": null,
+      "sumSentReverse": null,
+      "sumReceivedReverse": null,
+      "cpu": {
+        "hostTotal": 274.5391004301177,
+        "remoteTotal": 240.13932609061197
+      },
+      "senderCongestion": "cubic",
+      "receiverCongestion": "cubic",
+      "streams": [
+        {
+          "socket": 4,
+          "sender": {
+            "start": 0.0,
+            "end": 12.000953,
+            "seconds": 12.000953,
+            "bytes": 29223813120,
+            "bps": 19480994964.316586,
+            "retransmits": 0,
+            "jitterMs": null,
+            "lostPackets": null,
+            "packets": null,
+            "lostPercent": null,
+            "sender": true
+          },
+          "receiver": {
+            "start": 0.0,
+            "end": 12.001169,
+            "seconds": 12.000953,
+            "bytes": 29223813120,
+            "bps": 19480644340.563824,
+            "retransmits": null,
+            "jitterMs": null,
+            "lostPackets": null,
+            "packets": null,
+            "lostPercent": null,
+            "sender": true
+          },
+          "udp": null
+        },
+        {
+          "socket": 6,
+          "sender": {
+            "start": 0.0,
+            "end": 12.000953,
+            "seconds": 12.000953,
+            "bytes": 29665525760,
+            "bps": 19775446673.2767,
+            "retransmits": 6,
+            "jitterMs": null,
+            "lostPackets": null,
+            "packets": null,
+            "lostPercent": null,
+            "sender": true
+          },
+          "receiver": {
+            "start": 0.0,
+            "end": 12.001169,
+            "seconds": 12.000953,
+            "bytes": 29665525760,
+            "bps": 19775090749.909447,
+            "retransmits": null,
+            "jitterMs": null,
+            "lostPackets": null,
+            "packets": null,
+            "lostPercent": null,
+            "sender": true
+          },
+          "udp": null
+        },
+        {
+          "socket": 8,
+          "sender": {
+            "start": 0.0,
+            "end": 12.000953,
+            "seconds": 12.000953,
+            "bytes": 29379788800,
+            "bps": 19584970493.5933,
+            "retransmits": 0,
+            "jitterMs": null,
+            "lostPackets": null,
+            "packets": null,
+            "lostPercent": null,
+            "sender": true
+          },
+          "receiver": {
+            "start": 0.0,
+            "end": 12.001169,
+            "seconds": 12.000953,
+            "bytes": 29379788800,
+            "bps": 19584617998.46331,
+            "retransmits": null,
+            "jitterMs": null,
+            "lostPackets": null,
+            "packets": null,
+            "lostPercent": null,
+            "sender": true
+          },
+          "udp": null
+        },
+        {
+          "socket": 11,
+          "sender": {
+            "start": 0.0,
+            "end": 12.000953,
+            "seconds": 12.000953,
+            "bytes": 29327360000,
+            "bps": 19550020735.853226,
+            "retransmits": 81,
+            "jitterMs": null,
+            "lostPackets": null,
+            "packets": null,
+            "lostPercent": null,
+            "sender": true
+          },
+          "receiver": {
+            "start": 0.0,
+            "end": 12.001169,
+            "seconds": 12.000953,
+            "bytes": 29327360000,
+            "bps": 19549668869.7576,
+            "retransmits": null,
+            "jitterMs": null,
+            "lostPackets": null,
+            "packets": null,
+            "lostPercent": null,
+            "sender": true
+          },
+          "udp": null
+        }
+      ]
+    },
+    "error": null,
+    "tStarted": 1796315143805.7947,
+    "tFinished": 1796315155818.361
+  },
+  "markers": [
+    {
+      "t": 1796315143796.7925,
+      "kind": "record_start",
+      "label": "Recording started"
+    },
+    {
+      "t": 1796315143805.7947,
+      "kind": "test_start",
+      "label": "iPerf3 started"
+    },
+    {
+      "t": 1796315155818.361,
+      "kind": "test_end",
+      "label": "iperf3 completed"
+    },
+    {
+      "t": 1796315157820.0935,
+      "kind": "record_end",
+      "label": "Recording stopped"
+    }
+  ],
+  "truncated": false
+}

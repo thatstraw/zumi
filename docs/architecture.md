@@ -96,7 +96,10 @@ by older versions still load. Server profiles and settings live in the same data
   writes the file. PNG and SVG payloads are checked for their signature and size.
 - Tauri capabilities are limited to `core:default`. The dialog plugin is used only from Rust.
 - The CSP allows only the bundled assets and Tauri IPC.
-- Root is never required, and Zumi never changes network configuration.
+- The editor resolves an active NetworkManager profile from a discovered interface. The backend
+  limits changes to supported profile fields and lets NetworkManager validate and authorize them.
+  It reactivates the profile after saving and attempts to restore the previous settings if activation
+  fails.
 
 ## Why the system iperf3 instead of an in-process engine
 

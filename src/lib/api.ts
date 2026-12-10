@@ -73,10 +73,15 @@ export async function on<T>(event: string, cb: (p: T) => void): Promise<Unlisten
   return (await backend()).listen<T>(event, cb);
 }
 
+export type ConnectionProfile = { uuid: string; options: Record<string, string> | null; settings: Record<string, string> };
+
 export const api = {
   systemStatus: () => call<SystemStatus>("system_status"),
   listInterfaces: () => call<InterfaceInfo[]>("list_interfaces"),
   listBonds: () => call<BondInfo[]>("list_bonds"),
+  getConnectionProfile: (ifname: string) => call<ConnectionProfile>("get_connection_profile", { ifname }),
+  applyConnectionProfile: (ifname: string, original: ConnectionProfile, settings: ConnectionProfile["settings"], options: ConnectionProfile["options"]) =>
+    call<void>("apply_connection_profile", { ifname, original, settings, options }),
 
   monitorStart: (interfaces: string[], intervalMs?: number) => call<MonitorStatus>("monitor_start", { interfaces, intervalMs }),
   monitorStop: () => call<MonitorStatus>("monitor_stop"),

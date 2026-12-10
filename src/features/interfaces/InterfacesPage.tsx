@@ -1,3 +1,4 @@
+import { ConnectionEditor } from "./ConnectionEditor";
 import { useMemo, useState } from "react";
 import { RefreshCw, Search } from "lucide-react";
 import { useApp } from "@/store/app";
@@ -135,7 +136,10 @@ export function InterfacesPage() {
 
       {focused && (
         <Card className="p-3.5 text-xs">
-          <div className="num mb-2 text-sm font-semibold">{focused.name}</div>
+          <div className="mb-2 flex items-center justify-between">
+            <div className="num text-sm font-semibold">{focused.name}</div>
+            {focused.kind !== "bond" && <ConnectionEditor key={focused.name} ifname={focused.name} />}
+          </div>
           <div className="grid gap-x-8 gap-y-1 md:grid-cols-3">
             {[
               ["ifindex", focused.ifindex],

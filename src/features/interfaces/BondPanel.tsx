@@ -1,3 +1,4 @@
+import { ConnectionEditor } from "./ConnectionEditor";
 import { Info, Link2 } from "lucide-react";
 import type { BondInfo } from "@/lib/types";
 import { useApp } from "@/store/app";
@@ -41,6 +42,7 @@ export function BondPanel({ bond }: { bond: BondInfo }) {
         >
           {allSelected ? "Members selected" : "Monitor members"}
         </Button>
+        <ConnectionEditor ifname={bond.name} />
       </CardHeader>
       <CardContent className="grid gap-4 lg:grid-cols-[260px_minmax(0,1fr)]">
         <div>
@@ -126,7 +128,7 @@ export function BondPanel({ bond }: { bond: BondInfo }) {
               The kernel shows actor/partner LACPDU state and active-aggregator details only to processes with CAP_NET_ADMIN. Zumi runs unprivileged, so this panel shows what an ordinary user can read.
             </p>
           )}
-          <p className="text-[11px] text-muted-foreground">Read-only. Source: {bond.source}. Zumi never changes bonding configuration.</p>
+          <p className="text-[11px] text-muted-foreground">Live kernel state from {bond.source}.</p>
         </div>
       </CardContent>
     </Card>

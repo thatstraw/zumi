@@ -43,8 +43,10 @@ then lining up timestamps by hand.
 - **Traffic distribution**: TX and RX shares per member, from measured bytes. A bond master is
   never counted together with its own members. The view distinguishes observed distribution from
   theoretical capacity.
-- **Bonding panel**, read-only: mode, hash policy, MII, LACP rate, aggregator IDs, per-member state
+- **Bonding panel**: mode, hash policy, MII, LACP rate, aggregator IDs, per-member state
   and churn. It also shows actor/partner LACPDU detail when the kernel exposes it.
+- **Connection editor** for active NetworkManager profiles on discovered interfaces. Edit IPv4 and
+  IPv6 settings, DNS, autoconnect, Ethernet or Wi-Fi MTU, and bond options where supported.
 - **Sessions** are saved in SQLite: samples, metadata, bonding state at the start and end of the
   recording, iPerf3 configuration, intervals and results. You can label sessions, add notes, delete,
   import and compare them. A hash-policy change during a recording is flagged.
@@ -109,9 +111,14 @@ On Ubuntu and other distributions, see [docs/development.md](docs/development.md
 2. **Dashboard**: enter the iperf3 server, pick the protocol, direction and number of streams, then
    click **Start test**. Zumi samples a short baseline, starts iperf3 and records a session. The
    session label includes the hash policy, for example `layer2 · TCP upload ×4 → 10.20.40.1`.
-3. Change the policy yourself (for example `xmit_hash_policy=layer3+4`) and run the same test again.
-   Zumi never changes network configuration.
+3. In **Interfaces**, open **Edit connection** on the bond, set `xmit_hash_policy` to `layer3+4`,
+   and choose **Save and reconnect**. Run the same test again after the link comes back up.
 4. **Sessions**: tick both sessions and click **Compare**.
+
+For other interfaces, click the interface row to find **Edit connection**. IP fields describe the
+saved profile, while the interface table shows addresses currently assigned by the kernel.
+Editing requires NetworkManager, `nmcli`, and authorization to modify the profile. Applying a change
+can briefly interrupt traffic on that interface and its dependents.
 
 ## Documentation
 

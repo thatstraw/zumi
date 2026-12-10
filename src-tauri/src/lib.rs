@@ -179,6 +179,29 @@ async fn list_bonds() -> AppResult<Vec<BondInfo>> {
         .map_err(|e| AppError::Internal(e.to_string()))
 }
 
+#[tauri::command]
+async fn get_connection_profile(
+    ifname: String,
+) -> AppResult<net::connection_profile::ConnectionProfile> {
+    tauri::async_runtime::spawn_blocking(move || net::connection_profile::read(&ifname))
+        .await
+        .map_err(|e| AppError::Internal(e.to_string()))?
+}
+
+#[tauri::command]
+async fn apply_connection_profile(
+    ifname: String,
+    original: net::connection_profile::ConnectionProfile,
+    settings: std::collections::BTreeMap<String, String>,
+    options: Option<std::collections::BTreeMap<String, String>>,
+) -> AppResult<()> {
+    tauri::async_runtime::spawn_blocking(move || {
+        net::connection_profile::apply(&ifname, original, settings, options)
+    })
+    .await
+    .map_err(|e| AppError::Internal(e.to_string()))?
+}
+
 // ---------------------------------------------------------------- monitor
 
 #[tauri::command]
@@ -816,6 +839,8 @@ pub fn run() {
             system_status,
             list_interfaces,
             list_bonds,
+            get_connection_profile,
+            apply_connection_profile,
             monitor_start,
             monitor_stop,
             monitor_set_interfaces,
